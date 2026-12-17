@@ -1,0 +1,36 @@
+{
+  "reason": "Initial 16-seed pilot failed at -1 and -0.75; extend to 4800 and estimate uncertainty with new seeds, preserving 0.025 tolerance.",
+  "grid": [
+    -1.0,
+    -0.75,
+    -0.5,
+    -0.25,
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "sweeps": [
+    150,
+    300,
+    600,
+    1200,
+    2400,
+    4800
+  ],
+  "replicates_per_strength": [
+    48,
+    48,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+  ],
+  "seed_base": 350110000,
+  "criterion": "Shortest candidate passing all 9 pointwise paired t 95% upper bounds <=0.025 and whose every longer candidate also passes, relative to 4800. Otherwise no validated sweep count. NN stability only, report max long-range moment drift separately.",
+  "efficiency": "One 4800-sweep trajectory per seed; simulator records exact moments at all checkpoints. Previous independent pilot excluded from primary extended estimate. Verify exact checkpoint parity against previous pilot for one seed."
+}

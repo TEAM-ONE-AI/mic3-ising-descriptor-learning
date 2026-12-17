@@ -1,0 +1,62 @@
+{
+  "purpose": "Check stability of the exact-spin NN statistic across signed equal NN coupling before fitting any regression. Not an equilibrium proof.",
+  "grid": [
+    -1.0,
+    -0.75,
+    -0.5,
+    -0.25,
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "sweeps": [
+    150,
+    300,
+    600,
+    1200,
+    2400
+  ],
+  "replicates_per_strength": 16,
+  "seed_base": 350100000,
+  "composition_count": 259,
+  "lattice_shape": [
+    24,
+    24
+  ],
+  "criterion": "At all 9 sentinels, absolute paired mean NN difference plus two-sided pointwise 95% t margin relative to 2400 sweeps <= 0.025. Select shortest passing candidate only if 1200 also passes. If not, extend reference. No multiple-testing-adjusted equilibrium claim. Report all-pair and Fourier diagnostics separately.",
+  "regression_protocol": {
+    "distribution": "Uniform(-1,1) independent continuous signed equal NN weights",
+    "n_training": 1000,
+    "n_sealed_test": 1000,
+    "seed_ranges": [
+      350200000,
+      350300000
+    ],
+    "training_only_model_selection": "Fixed 5-fold CV, nested budgets 50,100,250,500,750,1000; choose candidate by MAE; train-only practical plateau threshold 0.005 strength units, two consecutive increments; report uncertainty and exact training count. Test never used for tuning.",
+    "metrics": [
+      "MAE",
+      "RMSE",
+      "R2",
+      "range-stratified errors",
+      "paired bootstrap"
+    ],
+    "comparators": [
+      "learned_pair",
+      "physics_pair_observed (identical groups)",
+      "all_pair",
+      "physics_codebook_observed",
+      "pooled_kmeans12",
+      "mean",
+      "exact-spin NN oracle"
+    ]
+  },
+  "pins": {
+    "ising_solution/learned_descriptors/simulator.py": "5de5c2022da78937c3eabe2499191812fccf7d0e8bcbe9e8c6bf294d01e81f8a",
+    "ising_solution/learned_descriptors/api.py": "77f8732b7fe1f23554b22a67ff9003336827d8ec4492e67bb97e33815e2270b2",
+    "ising_solution/learned_descriptors/_core.py": "1d6997c7564fcd8759fe68f28f2cad56bddd3dedac6648559df6bc4bf45fcd35",
+    "ising_solution/benchmark_nn_setup_v1.json": "7177dcbebb6c48cc52374f7a6dca9244c29b52e2728d9b5d34ffe72ddd25d9f8",
+    "results/final_submission_bundle_v4_verified_310933bc.zip": "24bec3913a4381222597741227b1437a4d994aff80c70b94d16ed3111329cf7d"
+  }
+}

@@ -1,0 +1,9 @@
+# Original recorded direct dependencies (not a complete transitive freeze).
+# Original Windows/Python 3.14.4 scientific run, as recorded in source evidence.
+# These are direct dependency versions, not a fully transitive lockfile.
+numpy==2.4.4
+scipy==1.17.1
+scikit-learn==1.9.0
+matplotlib==3.10.8
+joblib
+threadpoolctl

@@ -1,0 +1,51 @@
+"""Image-first Ising descriptor learning and calibrated parameter discrimination."""
+
+from .api import (
+    DiscoveryResult,
+    KawasakiSimulator,
+    N_CANDIDATE_OFFSETS,
+    PITCH,
+    candidate_offsets,
+    describe_image,
+    describe_images,
+    describe_posterior,
+    discover_pair_groups,
+    fit_image_axis,
+    posterior_spins,
+    render_and_register,
+    register_image,
+    describe_raw_image,
+)
+from .inference import (
+    GridDiscriminator,
+    GridPrediction,
+    bootstrap_grid_metrics,
+    distance_matrix,
+    evaluate_grid,
+    fit_grid_discriminator,
+    predict_grid,
+)
+
+__all__ = [
+    "DiscoveryResult",
+    "GridDiscriminator",
+    "GridPrediction",
+    "KawasakiSimulator",
+    "N_CANDIDATE_OFFSETS",
+    "PITCH",
+    "bootstrap_grid_metrics",
+    "candidate_offsets",
+    "describe_image",
+    "describe_images",
+    "describe_posterior",
+    "discover_pair_groups",
+    "distance_matrix",
+    "evaluate_grid",
+    "fit_grid_discriminator",
+    "fit_image_axis",
+    "posterior_spins",
+    "predict_grid",
+    "render_and_register",
+    "register_image",
+    "describe_raw_image",
+]

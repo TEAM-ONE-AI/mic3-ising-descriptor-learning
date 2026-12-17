@@ -1,0 +1,37 @@
+{
+  "sweeps": 300,
+  "distribution": "U(-1,1) independent signed NN couplings",
+  "train_samples": 1000,
+  "test_samples": 1000,
+  "rng_seeds": {
+    "train": 350201001,
+    "test": 350301001
+  },
+  "simulation_seed_bases": {
+    "train": 350200000,
+    "test": 350300000
+  },
+  "sizes": [
+    50,
+    100,
+    250,
+    500,
+    750,
+    1000
+  ],
+  "candidate_models": [
+    "ridge_d1_a0.1",
+    "ridge_d1_a10.0",
+    "ridge_d2_a0.1",
+    "ridge_d2_a10.0",
+    "ridge_d3_a0.1",
+    "ridge_d3_a10.0",
+    "knn_5",
+    "knn_15",
+    "knn_30"
+  ],
+  "CV": "5 fixed outer folds over all 1000 train cases, prefix budget intersected with 4 training folds, 3 inner folds for model selection. Outer validation cases are fixed for every prefix. Same candidate family for all representations; learned and physics pair exactly identical, use same fitted model.",
+  "plateau": "For learned pair, two successive increases with paired-bootstrap one-sided 95% upper bound on MAE improvement below 0.005, choose earliest confirming prefix; otherwise 1000. All methods use same final prefix. Entire 1000 bank generated to estimate curve. Test never generated before model freeze.",
+  "prediction": "Clip to known [-1,1] range; common mean fallback if image pipeline fails, include all labeled cases in metrics. Exact-spin oracle is not image-only.",
+  "scope": "Frozen discovered descriptor, not signed-range rediscovery. Pilot nearest-pair stability; residual longer-range moment drift up to 0.0357 at 300 sweeps, finite-sweep synthetic benchmark not equilibrium or experimental validation."
+}
